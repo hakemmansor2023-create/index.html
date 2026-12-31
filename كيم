@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام سَنَد</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial;
+ background:#f1f5fb;
+ color:#172b4d;
+}
+header{
+ background:linear-gradient(135deg,#153c91,#6848a8);
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+ border-radius:0 0 25px 25px;
+}
+main{max-width:700px;margin:25px auto;padding:15px}
+.card{
+ background:white;
+ padding:20px;
+ margin-bottom:15px;
+ border-radius:16px;
+ box-shadow:0 4px 15px #00000010;
+}
+h2{color:#153c91}
+input{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccd5e5;
+ border-radius:10px;
+ margin:10px 0;
+}
+button{
+ background:#153c91;
+ color:white;
+ border:0;
+ padding:13px 20px;
+ border-radius:10px;
+ width:100%;
+ font-size:16px;
+}
+#result{white-space:pre-wrap;direction:rtl}
+</style>
+</head>
+<body>
+
+<header>
+<h1>نظام سَنَد</h1>
+<p>نظام الإدارة والخدمات الإلكترونية</p>
+</header>
+
+<main>
+<section class="card">
+<h2>مرحباً بك 👋</h2>
+<p>أهلاً بك في نظام سَنَد الإلكتروني.</p>
+</section>
+
+<section class="card">
+<h2>اختبار الاتصال بالخادم</h2>
+<button onclick="testServer()">اختبار الاتصال</button>
+<p id="result">لم يتم الاختبار بعد</p>
+</section>
+</main>
+
+<script>
+const API_URL = "ضع_رابط_exec_هنا";
+
+async function testServer(){
+ const result=document.getElementById("result");
+ result.textContent="جارٍ الاتصال...";
+
+ try{
+  const response=await fetch(API_URL);
+  const data=await response.json();
+  result.textContent=JSON.stringify(data,null,2);
+ }catch(error){
+  result.textContent="تعذر الاتصال بالخادم. تحقق من الرابط.";
+ }
+}
+</script>
+
+</body>
+</html>
